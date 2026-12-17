@@ -1,0 +1,18 @@
+{
+  "lifts": {
+    "file": "https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/episodes.csv",
+    "sha256": "9693ce5fc87eeafe53882b665f7250fb8d0213219e0bb56cfef5eb5cb736f50e"
+  },
+  "harness": {
+    "file": "https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/reference/history.csv",
+    "sha256": "89372bdc9e72b94c089b013e51928a08176802f3c85b6cc80ddd3472a7309340"
+  },
+  "suite": {
+    "file": "https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/suite.json",
+    "sha256": "f5108a87acd8bf733bb2cb0c1f3189da9d8c2f8ba723c95766a16a6f132950a7"
+  },
+  "servo": {
+    "file": "https://github.com/JIAjindou/SuperServo/blob/564aa7c7802b5e778447dbff1387c023d0076db6/x5/trial_index.csv",
+    "sha256": "581edab2d9e49649f76fa699aaefba99a976a8fe5ee7aa3abc7bd7f68ed1fc79"
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "sources": {
+    "lifts": "https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/episodes.csv",
+    "harness": "https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/reference/history.csv",
+    "suite": "https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/suite.json",
+    "servo": "https://github.com/JIAjindou/SuperServo/blob/564aa7c7802b5e778447dbff1387c023d0076db6/x5/trial_index.csv"
+  },
+  "lifts": [
+    {
+      "layout": 0,
+      "object": "scissors",
+      "mode": "JSON",
+      "mm": 99.831,
+      "pass": false
+    },
+    {
+      "layout": 1,
+      "object": "shovel",
+      "mode": "JSON",
+      "mm": 97.118,
+      "pass": false
+    },
+    {
+      "layout": 2,
+      "object": "conch shell",
+      "mode": "JSON",
+      "mm": 87.912,
+      "pass": false
+    },
+    {
+      "layout": 3,
+      "object": "toy car",
+      "mode": "JSON",
+      "mm": 87.808,
+      "pass": false
+    },
+    {
+      "layout": 4,
+      "object": "race car",
+      "mode": "JSON",
+      "mm": 101.043,
+      "pass": true
+    },
+    {
+      "layout": 5,
+      "object": "alarm clock",
+      "mode": "JSON",
+      "mm": 101.788,
+      "pass": true
+    },
+    {
+      "layout": 0,
+      "object": "scissors",
+      "mode": "buttons",
+      "mm": 100.272,
+      "pass": true
+    },
+    {
+      "layout": 1,
+      "object": "shovel",
+      "mode": "buttons",
+      "mm": 99.553,
+      "pass": false
+    },
+    {
+      "layout": 2,
+      "object": "conch shell",
+      "mode": "buttons",
+      "mm": 97.674,
+      "pass": false
+    },
+    {
+      "layout": 3,
+      "object": "toy car",
+      "mode": "buttons",
+      "mm": 0.0,
+      "pass": false
+    },
+    {
+      "layout": 4,
+      "object": "race car",
+      "mode": "buttons",
+      "mm": 97.426,
+      "pass": false
+    },
+    {
+      "layout": 5,
+      "object": "alarm clock",
+      "mode": "buttons",
+      "mm": -28.25,
+      "pass": false
+    }
+  ],
+  "harness": [
+    {
+      "task": "general_pickup",
+      "run": "isaac-b1",
+      "stage": "first",
+      "selected": false,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "general_pickup",
+      "run": "ten-rgrab",
+      "stage": "reproduction",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "stack_blocks",
+      "run": "isaac-b2",
+      "stage": "first",
+      "selected": false,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "stack_blocks",
+      "run": "ten-rstack",
+      "stage": "reproduction",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "press_by_number",
+      "run": "isaac-d3",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 0.0
+    },
+    {
+      "task": "press_by_number",
+      "run": "isaac-e1",
+      "stage": "optimization",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "stack_bowls",
+      "run": "ten-bowl",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 15.0
+    },
+    {
+      "task": "stack_bowls",
+      "run": "ten-bowl2",
+      "stage": "optimization",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "hang_mugs",
+      "run": "ten-mug",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 0.0
+    },
+    {
+      "task": "hang_mugs",
+      "run": "ten-mug2",
+      "stage": "optimization",
+      "selected": true,
+      "pass": false,
+      "points": 15.0
+    },
+    {
+      "task": "deposit_coin",
+      "run": "ten-coin",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 20.0
+    },
+    {
+      "task": "deposit_coin",
+      "run": "ten-coin2",
+      "stage": "optimization",
+      "selected": true,
+      "pass": false,
+      "points": 20.0
+    },
+    {
+      "task": "push_T",
+      "run": "ten-push",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 0.0
+    },
+    {
+      "task": "push_T",
+      "run": "ten-push2",
+      "stage": "optimization",
+      "selected": false,
+      "pass": false,
+      "points": 0.0
+    },
+    {
+      "task": "push_T",
+      "run": "ten-fpush",
+      "stage": "observation",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "swap_blocks",
+      "run": "ten-swap",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 0.0
+    },
+    {
+      "task": "swap_blocks",
+      "run": "ten-swap2",
+      "stage": "optimization",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "put_bottles_into_dustbin",
+      "run": "ten-bin",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 10.0
+    },
+    {
+      "task": "insert_tubes",
+      "run": "ten-tube",
+      "stage": "first",
+      "selected": false,
+      "pass": false,
+      "points": 0.0
+    },
+    {
+      "task": "insert_tubes",
+      "run": "ten-ftube",
+      "stage": "observation",
+      "selected": true,
+      "pass": true,
+      "points": 100.0
+    },
+    {
+      "task": "put_bottles_into_dustbin",
+      "run": "ten-rebin16",
+      "stage": "retry",
+      "selected": true,
+      "pass": false,
+      "points": 0.0
+    }
+  ],
+  "servo": [
+    {
+      "group": 1,
+      "task": "fill_egg_holder",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 1,
+      "task": "fill_egg_holder",
+      "method": "PD",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 40
+    },
+    {
+      "group": 1,
+      "task": "fill_egg_holder",
+      "method": "PD + FF",
+      "status": "timeout",
+      "live": 10,
+      "reviewed": 40
+    },
+    {
+      "group": 1,
+      "task": "fill_egg_holder",
+      "method": "CTC",
+      "status": "timeout",
+      "live": 40,
+      "reviewed": 90
+    },
+    {
+      "group": 1,
+      "task": "fill_egg_holder",
+      "method": "CTC + NDO",
+      "status": "timeout",
+      "live": 10,
+      "reviewed": 100
+    },
+    {
+      "group": 2,
+      "task": "insert_tubes",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 2,
+      "task": "insert_tubes",
+      "method": "PD",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 2
+    },
+    {
+      "group": 2,
+      "task": "insert_tubes",
+      "method": "PD + FF",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 3
+    },
+    {
+      "group": 2,
+      "task": "insert_tubes",
+      "method": "CTC",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 3
+    },
+    {
+      "group": 2,
+      "task": "insert_tubes",
+      "method": "CTC + NDO",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 3
+    },
+    {
+      "group": 3,
+      "task": "build_bridge",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 3,
+      "task": "build_bridge",
+      "method": "PD",
+      "status": "timeout",
+      "live": 90,
+      "reviewed": 90
+    },
+    {
+      "group": 3,
+      "task": "build_bridge",
+      "method": "PD + FF",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 3,
+      "task": "build_bridge",
+      "method": "CTC",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 3,
+      "task": "build_bridge",
+      "method": "CTC + NDO",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 4,
+      "task": "insert_tubes",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 4,
+      "task": "insert_tubes",
+      "method": "PD",
+      "status": "timeout",
+      "live": 3,
+      "reviewed": 3
+    },
+    {
+      "group": 4,
+      "task": "insert_tubes",
+      "method": "PD + FF",
+      "status": "timeout",
+      "live": 3,
+      "reviewed": 3
+    },
+    {
+      "group": 4,
+      "task": "insert_tubes",
+      "method": "CTC",
+      "status": "timeout",
+      "live": 3,
+      "reviewed": 3
+    },
+    {
+      "group": 4,
+      "task": "insert_tubes",
+      "method": "CTC + NDO",
+      "status": "timeout",
+      "live": 3,
+      "reviewed": 3
+    },
+    {
+      "group": 5,
+      "task": "fill_pen_holder",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 10,
+      "reviewed": 10
+    },
+    {
+      "group": 5,
+      "task": "fill_pen_holder",
+      "method": "PD",
+      "status": "timeout",
+      "live": 25,
+      "reviewed": 25
+    },
+    {
+      "group": 5,
+      "task": "fill_pen_holder",
+      "method": "PD + FF",
+      "status": "timeout",
+      "live": 40,
+      "reviewed": 40
+    },
+    {
+      "group": 5,
+      "task": "fill_pen_holder",
+      "method": "CTC",
+      "status": "timeout",
+      "live": 25,
+      "reviewed": 25
+    },
+    {
+      "group": 5,
+      "task": "fill_pen_holder",
+      "method": "CTC + NDO",
+      "status": "timeout",
+      "live": 25,
+      "reviewed": 25
+    },
+    {
+      "group": 6,
+      "task": "fill_egg_holder",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 6,
+      "task": "fill_egg_holder",
+      "method": "PD",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 6,
+      "task": "fill_egg_holder",
+      "method": "PD + FF",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 6,
+      "task": "fill_egg_holder",
+      "method": "CTC",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 6,
+      "task": "fill_egg_holder",
+      "method": "CTC + NDO",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 7,
+      "task": "insert_tubes",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 2,
+      "reviewed": 2
+    },
+    {
+      "group": 7,
+      "task": "insert_tubes",
+      "method": "PD",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 7,
+      "task": "insert_tubes",
+      "method": "PD + FF",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 7,
+      "task": "insert_tubes",
+      "method": "CTC",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 7,
+      "task": "insert_tubes",
+      "method": "CTC + NDO",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 8,
+      "task": "build_bridge",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 30,
+      "reviewed": 30
+    },
+    {
+      "group": 8,
+      "task": "build_bridge",
+      "method": "PD",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 8,
+      "task": "build_bridge",
+      "method": "PD + FF",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 8,
+      "task": "build_bridge",
+      "method": "CTC",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 8,
+      "task": "build_bridge",
+      "method": "CTC + NDO",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 9,
+      "task": "fill_pen_holder",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 10,
+      "reviewed": 10
+    },
+    {
+      "group": 9,
+      "task": "fill_pen_holder",
+      "method": "PD",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 9,
+      "task": "fill_pen_holder",
+      "method": "PD + FF",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 9,
+      "task": "fill_pen_holder",
+      "method": "CTC",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 9,
+      "task": "fill_pen_holder",
+      "method": "CTC + NDO",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 10,
+      "task": "stacked_bridge",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 35,
+      "reviewed": 35
+    },
+    {
+      "group": 10,
+      "task": "stacked_bridge",
+      "method": "PD",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 10,
+      "task": "stacked_bridge",
+      "method": "PD + FF",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 10,
+      "task": "stacked_bridge",
+      "method": "CTC",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 10,
+      "task": "stacked_bridge",
+      "method": "CTC + NDO",
+      "status": "success",
+      "live": 100,
+      "reviewed": 100
+    },
+    {
+      "group": 11,
+      "task": "narrow_pen_holder",
+      "method": "Skydive JOG",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 11,
+      "task": "narrow_pen_holder",
+      "method": "PD",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 11,
+      "task": "narrow_pen_holder",
+      "method": "PD + FF",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 11,
+      "task": "narrow_pen_holder",
+      "method": "CTC",
+      "status": "timeout",
+      "live": 0,
+      "reviewed": 0
+    },
+    {
+      "group": 11,
+      "task": "narrow_pen_holder",
+      "method": "CTC + NDO",
+      "status": "timeout",
+      "live": 10,
+      "reviewed": 80
+    }
+  ]
+}
