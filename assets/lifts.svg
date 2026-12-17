@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="348" viewBox="0 0 1170 348" role="img" aria-labelledby="title desc">
+<title id="title">RoboParty · six Skydive JSON trials</title>
+<desc id="desc">The scissors missed the 100 mm target by 0.169 mm. Only the race car and alarm clock passed.</desc>
+<rect width="1170" height="348" rx="15" fill="#f8f6ee"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#142e40">
+<rect width="6" height="24" x="38" y="37" rx="3" fill="#e66b2d"/>
+<text x="56" y="56" font-size="17" letter-spacing="2" font-weight="bold">ROBODOJO   /   PICKUP</text>
+<text x="36" y="145" font-size="66" font-family="Georgia,serif" font-weight="bold">99.831<tspan font-size="31"> mm</tspan></text>
+<text x="40" y="190" font-size="24">The scissors fell short</text>
+<text x="40" y="224" font-size="24">by <tspan font-weight="bold" fill="#ad460e">0.169 mm</tspan>.</text>
+<path d="M40 263H346" stroke="#c7cec6"/>
+<text x="40" y="303" font-size="18" fill="#516371">RoboParty  /  Skydive JSON</text>
+<path d="M379 37V311" stroke="#c7cec6"/>
+<rect x="925" y="72" width="120" height="232" fill="#dceee5"/>
+<text x="412" y="48" font-size="17" letter-spacing="1.6" font-weight="bold">FINAL LIFT   /   MM</text>
+<text x="925" y="48" font-size="17" text-anchor="middle" font-weight="bold" fill="#006e65">100 mm target</text>
+<text x="1134" y="48" text-anchor="end" font-size="20" font-weight="bold" fill="#006e65">2/6 passed</text>
+<path d="M565 72V305" stroke="#cad4cd"/>
+<text x="565" y="328" text-anchor="middle" font-size="15" fill="#516371">85</text>
+<path d="M685 72V305" stroke="#cad4cd"/>
+<text x="685" y="328" text-anchor="middle" font-size="15" fill="#516371">90</text>
+<path d="M805 72V305" stroke="#cad4cd"/>
+<text x="805" y="328" text-anchor="middle" font-size="15" fill="#516371">95</text>
+<path d="M925 72V305" stroke="#cad4cd"/>
+<text x="925" y="328" text-anchor="middle" font-size="15" fill="#516371">100</text>
+<path d="M1045 72V305" stroke="#cad4cd"/>
+<text x="1045" y="328" text-anchor="middle" font-size="15" fill="#516371">105</text>
+<path d="M925 70V306" stroke="#006e65" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="412" y="97" font-size="19">Scissors</text>
+<path d="M565 91H1045" stroke="#cad4cd"/>
+<path d="M920.9440000000001 81l10 10-10 10-10-10Z" fill="#eb712c" stroke="#fff" stroke-width="2"/>
+<text x="1134" y="97" text-anchor="end" font-size="18" font-weight="bold" fill="#9a3d0e">99.831</text>
+<text x="412" y="136" font-size="19">Shovel</text>
+<path d="M565 130H1045" stroke="#cad4cd"/>
+<path d="M855.8319999999999 120l10 10-10 10-10-10Z" fill="#eb712c" stroke="#fff" stroke-width="2"/>
+<text x="1134" y="136" text-anchor="end" font-size="18" font-weight="bold" fill="#9a3d0e">97.118</text>
+<text x="412" y="175" font-size="19">Conch shell</text>
+<path d="M565 169H1045" stroke="#cad4cd"/>
+<path d="M634.8880000000001 159l10 10-10 10-10-10Z" fill="#eb712c" stroke="#fff" stroke-width="2"/>
+<text x="1134" y="175" text-anchor="end" font-size="18" font-weight="bold" fill="#9a3d0e">87.912</text>
+<text x="412" y="214" font-size="19">Toy car</text>
+<path d="M565 208H1045" stroke="#cad4cd"/>
+<path d="M632.3920000000002 198l10 10-10 10-10-10Z" fill="#eb712c" stroke="#fff" stroke-width="2"/>
+<text x="1134" y="214" text-anchor="end" font-size="18" font-weight="bold" fill="#9a3d0e">87.808</text>
+<text x="412" y="253" font-size="19">Race car</text>
+<path d="M565 247H1045" stroke="#cad4cd"/>
+<circle cx="950.0320000000002" cy="247" r="8" fill="#006e65" stroke="#fff" stroke-width="2"/>
+<text x="1134" y="253" text-anchor="end" font-size="18" font-weight="bold" fill="#006e65">101.043</text>
+<text x="412" y="292" font-size="19">Alarm clock</text>
+<path d="M565 286H1045" stroke="#cad4cd"/>
+<circle cx="967.9119999999999" cy="286" r="8" fill="#006e65" stroke="#fff" stroke-width="2"/>
+<text x="1134" y="292" text-anchor="end" font-size="18" font-weight="bold" fill="#006e65">101.788</text>
+</g></svg>

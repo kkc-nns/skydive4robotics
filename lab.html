@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive4Robotics · Evidence lab</title>
+<style>
+:root{
+  --paper:#f8f6ee;--ink:#152e40;--soft:#516371;--teal:#006e65;--mint:#d9ece3;
+  --tan:#ffdfc1;--orange:#ec742f;--rust:#993f0d;--line:#d3d7cf;--panel:#fffef9;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{width:min(1110px,92%);margin:auto;padding-bottom:2rem}
+header,footer,.row,.sheet-head,nav,.keys,.brand,.choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.sheet-head,.row{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-.035em;font-size:19px;gap:9px}
+button,a,input{touch-action:manipulation}
+button,a{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a,.link{color:var(--teal);text-underline-offset:.24em;text-decoration:underline}
+a:hover,.link:hover,nav button:hover{color:var(--rust)}
+#language{border:1px solid var(--line);border-radius:5px;padding:5px 14px;font-size:14px;font-weight:600}
+#language:hover{border-color:var(--teal)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,5vw,60px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:36px 0 12px}
+h1 em{color:var(--teal);font-weight:400}
+:lang(zh) h1{font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:0}
+:lang(zh) em{font-style:normal}
+p{color:var(--soft)}
+nav{margin:29px 0 0;gap:26px}
+nav button{position:relative;display:flex;gap:8px;align-items:center;padding:11px 1px 13px;color:var(--soft);font-weight:600}
+nav button[aria-pressed=true]{color:var(--teal)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -2px;height:4px;background:var(--teal)}
+.index,.label,.axis,.reading,.points,.scores td,.count,.tag{font-family:var(--mono)}
+.index,.label,.tag{font-size:12px;letter-spacing:.055em;font-weight:600}
+.label,.tag{text-transform:uppercase}
+.index{color:var(--teal)}
+.tag{color:var(--soft)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:0 0 8px 8px}
+.sheet-head{padding:22px 28px;border-bottom:1px solid var(--line)}
+.sheet-head a,.link,footer{font-size:14px}
+h2{font-size:clamp(20px,2.5vw,26px);letter-spacing:-.025em;line-height:1.3;margin-top:4px;font-weight:650}
+.workspace{display:grid;grid-template-columns:minmax(275px,30%) minmax(0,1fr)}
+aside{background:#f4f5ed;border-right:1px solid var(--line);padding:25px 27px}
+.count{white-space:nowrap;font-size:48px;font-weight:600;line-height:1.1;letter-spacing:-.07em;color:var(--teal)}
+.count span{font-size:27px;letter-spacing:-.045em;color:var(--ink)}
+.summary{font-size:15px;margin-top:4px}
+.control{padding-top:21px}
+.control .label{display:block;margin-bottom:9px}
+.controls .row{gap:5px}
+output{font:600 17px var(--mono);color:var(--teal)}
+.choices{gap:2px;background:#e5e9e1;padding:3px;border-radius:6px}
+.choices button{flex:1;padding:7px 9px;font-size:14px;border-radius:4px;font-weight:520}
+.choices button[aria-pressed=true]{color:white;background:var(--ink)}
+.choices button:hover:not([aria-pressed=true]){background:var(--panel)}
+.choices.stack{display:grid;grid-template-columns:1fr}
+.stack button{text-align:left;padding:9px 12px;display:flex;gap:5px;justify-content:space-between}
+.stack button span{font-family:var(--mono)}
+input[type=range]{accent-color:var(--teal);cursor:pointer;width:100%;margin:0;height:26px;display:block}
+.axis{color:var(--soft);font-size:12px}
+.under{padding-top:15px}
+.chart{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:23px 30px 26px}
+.keys{font-size:13px;gap:8px 19px;color:var(--soft);margin-top:15px}
+.keys span{display:flex;align-items:center;gap:6px}
+.keys i{display:inline-block;width:11px;height:11px;background:var(--teal);border-radius:50%}
+.keys .miss{background:var(--orange);border-radius:0;transform:rotate(45deg);width:9px;height:9px}
+.keys .marker{width:1px;height:14px;border-left:2px dashed var(--ink);background:none;border-radius:0}
+.plot{margin-top:13px}
+.lift{display:grid;grid-template-columns:105px minmax(0,1fr) 90px;align-items:center;font-size:14px}
+.lift + .lift{border-top:1px solid #edf0ea}
+.track{position:relative;height:40px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.track::before{content:"";position:absolute;top:0;height:100%;left:var(--x);width:calc(100% - var(--x));background:#d2ece073}
+.track::after{content:"";position:absolute;top:0;height:100%;left:var(--x);border-left:2px dashed var(--ink)}
+.dot{position:absolute;z-index:1;width:12px;height:12px;top:50%;left:var(--pos);transform:translate(-50%,-50%);border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px var(--panel)}
+.dot.miss{background:var(--orange);border-radius:1px;width:10px;height:10px;transform:translate(-50%,-50%) rotate(45deg)}
+.ticks{display:flex;justify-content:space-between}
+.ticks span{width:0;display:flex;justify-content:center}
+.reading{text-align:right;color:var(--teal);font-size:14px;font-weight:600}
+.reading.miss{color:var(--rust)}
+table{border-spacing:4px 3px;width:100%;font-size:14px;line-height:1.25;table-layout:fixed}
+th,td{padding:5px 2px}
+thead th{font-size:12px;color:var(--soft);font-weight:550}
+th:first-child{text-align:left;font-weight:500;width:30%;overflow-wrap:anywhere}
+td{text-align:center}
+.attempts{display:flex;gap:4px;padding:0}
+.points,.scores td{font-size:13px;padding:6px 1px;border-radius:3px;color:var(--ink);background:#eef0eb}
+.points{flex:1}
+.good,.scores td.good{background:var(--mint);color:var(--teal)}
+.changed,.scores td.changed{background:var(--tan);color:var(--rust);font-weight:650}
+.points.dim{background:transparent;color:#65747d;box-shadow:inset 0 0 0 1px var(--line)}
+.keys b{border-radius:3px;padding:1px 5px}
+.scores .index{display:inline-block;margin-right:8px}
+.note{margin-top:18px;font-size:14px;line-height:1.55}
+.note strong{color:var(--ink)}
+.caption{padding:17px 28px;border-top:1px solid var(--line);font-size:14px}
+.caption p{max-width:95ch}
+footer{padding-top:17px;color:var(--soft)}
+.jump{margin-left:auto;font-size:14px}
+#projects{margin-top:36px;padding-top:14px;scroll-margin-top:6px}
+#projects h2{margin:0}
+#projects .row{gap:10px}
+#matches{margin-right:auto;letter-spacing:0;color:var(--teal)}
+#filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end;
+  padding:17px 0;border-bottom:2px solid var(--ink)}
+#filters label{min-width:0}
+#filters input,#filters select{display:block;width:100%;height:42px;margin-top:4px;padding:0 9px;border-radius:4px;
+  border:1px solid #aebcb6;background:var(--panel);font:inherit;color:inherit}
+#filters button{height:42px;padding:0 6px}
+#results article{display:grid;grid-template-columns:1.3fr 1fr 2.5fr;gap:22px;align-items:start;
+  padding:17px 0;font-size:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#results h3{margin:0 0 3px;font-size:16px;line-height:1.4}
+#results h3 a{text-decoration:none}
+#results h3 a:hover{text-decoration:underline}
+#results h3 a::after{content:"\00a0↗";font-size:13px}
+#results .label{display:block;letter-spacing:.025em;color:var(--soft);margin-bottom:4px}
+#results .empty{padding:32px 0;text-align:center}
+#results article p:last-child{color:var(--ink)}
+#directory-language{margin-left:auto}
+@media(max-width:900px){
+  .chart,.sheet-head,.caption,aside{padding:20px}
+  .lift{grid-template-columns:88px minmax(0,1fr) 79px}
+  table{font-size:13px}
+}
+@media(max-width:780px){
+  #filters{grid-template-columns:1fr 1fr;gap:10px}
+  #filters label:first-child{grid-column:1/3;grid-row:1;padding-right:76px}
+  #filters button{grid-column:2;grid-row:1;justify-self:end}
+  #results article{grid-template-columns:1.3fr 1fr;gap:10px}
+  #results article p:last-child{grid-column:1/-1}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  aside{border:none;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:12px}
+  .control:first-child{padding-top:0}
+  .control{padding-top:12px}
+  .count{font-size:38px}
+  nav{gap:20px}
+  .summary{max-width:19ch}
+}
+@media(max-width:530px){
+  .jump{font-size:12px}
+  #filters input,#filters select{padding:0 5px}
+  #results .label,#filters .label{font-size:10px}
+  header{padding:14px 0}
+  .brand{font-size:17px;gap:6px}
+  h1{margin-top:23px}
+  p{font-size:14px}
+  nav{margin-top:16px;gap:0;justify-content:space-between}
+  nav button{gap:4px;font-size:13px;padding:11px 0}
+  .index{font-size:11px;letter-spacing:0}
+  .chart,.sheet-head,.caption,aside{padding:15px 13px}
+  aside{grid-template-columns:1fr;gap:12px}
+  .stat{display:flex;gap:13px;align-items:center}
+  .summary{max-width:none;font-size:14px}
+  .control .label{margin:0 0 5px}
+  .under{padding-top:8px}
+  .choices.stack{grid-template-columns:1fr 1fr}
+  .choices.stack:has(button[data-key="field"]){grid-template-columns:repeat(3,1fr)}
+  .stack button[data-key="field"]{justify-content:center;text-align:center}
+  .stack button{padding:7px 5px;font-size:12px}
+  .label,.tag{font-size:11px}
+  .lift{grid-template-columns:75px minmax(0,1fr) 67px;font-size:12px}
+  .reading{font-size:12px}
+  .axis{font-size:10px}
+  .track{height:35px}
+  table{font-size:12px;border-spacing:2px 3px}
+  .scores .index{display:block;margin-right:0}
+  .scores th:first-child{width:25%}
+  thead th{font-size:11px;overflow-wrap:anywhere}
+  .points,.scores td{font-size:11px}
+  .keys{font-size:12px}
+  .sheet-head{gap:7px}
+  .sheet-head a,footer{font-size:13px}
+}
+@media(max-width:395px){
+  .jump{order:3;width:100%}
+  #filters select{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 31h15M10 30l5-13 13-7M24 5l5 4-2 7"/>
+      <circle cx="15" cy="17" r="4" fill="#f8f6ee"/>
+      <path d="M6 18V6m-4 4 4-4 4 4" stroke="#006e65"/>
+      <rect x="24" y="23" width="9" height="9" rx="1" fill="#ec742f" stroke="none"/>
+    </svg>
+    Skydive4Robotics
+  </div>
+  <a class="jump" href="#projects"></a>
+  <button id="language" lang="zh">中文</button>
+</header>
+<main>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <nav id="nav"></nav>
+  <section class="sheet" aria-labelledby="question">
+    <div class="sheet-head">
+      <div><div class="tag" id="project"></div><h2 id="question"></h2></div>
+      <div class="row">
+        <a id="suite" target="_blank" rel="noopener noreferrer" hidden></a>
+        <a id="source" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+    <div class="workspace">
+      <aside>
+        <div class="stat" aria-live="polite" aria-atomic="true"></div>
+        <div class="controls"></div>
+      </aside>
+      <div class="chart"></div>
+    </div>
+    <div class="caption"></div>
+  </section>
+  <section id="projects" aria-labelledby="directory-title">
+    <div class="row">
+      <h2 id="directory-title"></h2>
+      <span class="label" id="matches" role="status"></span>
+      <button class="link" id="directory-language" lang="zh">中文</button>
+    </div>
+    <div id="filters" role="search">
+      <label><span class="label" id="search-label"></span><input type="search" id="search"></label>
+      <label><span class="label" id="kind-label"></span><select id="kind"></select></label>
+      <label><span class="label" id="clock-label"></span><select id="clock"></select></label>
+      <button class="link" id="clear"></button>
+    </div>
+    <div id="results"></div>
+  </section>
+</main>
+<footer></footer>
+<noscript>Enable JavaScript to explore the embedded data. 请启用 JavaScript 查看内嵌数据。</noscript>
+<script>
+"use strict";
+const data = {"sources":{"lifts":"https://github.com/Roboparty/skydive-RUA/blob/41c1767e90a4059b5ad1c386e19810013ac6fb9d/docs/robodojo/episodes.csv","harness":"https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/reference/history.csv","suite":"https://github.com/by-luckk/skydive-robot-harness/blob/078a2cd803f46bbc3ee52c72218f92b513564f4e/suite.json","servo":"https://github.com/JIAjindou/SuperServo/blob/564aa7c7802b5e778447dbff1387c023d0076db6/x5/trial_index.csv"},"lifts":[{"layout":0,"object":"scissors","mode":"JSON","mm":99.831,"pass":false},{"layout":1,"object":"shovel","mode":"JSON","mm":97.118,"pass":false},{"layout":2,"object":"conch shell","mode":"JSON","mm":87.912,"pass":false},{"layout":3,"object":"toy car","mode":"JSON","mm":87.808,"pass":false},{"layout":4,"object":"race car","mode":"JSON","mm":101.043,"pass":true},{"layout":5,"object":"alarm clock","mode":"JSON","mm":101.788,"pass":true},{"layout":0,"object":"scissors","mode":"buttons","mm":100.272,"pass":true},{"layout":1,"object":"shovel","mode":"buttons","mm":99.553,"pass":false},{"layout":2,"object":"conch shell","mode":"buttons","mm":97.674,"pass":false},{"layout":3,"object":"toy car","mode":"buttons","mm":0.0,"pass":false},{"layout":4,"object":"race car","mode":"buttons","mm":97.426,"pass":false},{"layout":5,"object":"alarm clock","mode":"buttons","mm":-28.25,"pass":false}],"harness":[{"task":"general_pickup","run":"isaac-b1","stage":"first","selected":false,"pass":true,"points":100.0},{"task":"general_pickup","run":"ten-rgrab","stage":"reproduction","selected":true,"pass":true,"points":100.0},{"task":"stack_blocks","run":"isaac-b2","stage":"first","selected":false,"pass":true,"points":100.0},{"task":"stack_blocks","run":"ten-rstack","stage":"reproduction","selected":true,"pass":true,"points":100.0},{"task":"press_by_number","run":"isaac-d3","stage":"first","selected":false,"pass":false,"points":0.0},{"task":"press_by_number","run":"isaac-e1","stage":"optimization","selected":true,"pass":true,"points":100.0},{"task":"stack_bowls","run":"ten-bowl","stage":"first","selected":false,"pass":false,"points":15.0},{"task":"stack_bowls","run":"ten-bowl2","stage":"optimization","selected":true,"pass":true,"points":100.0},{"task":"hang_mugs","run":"ten-mug","stage":"first","selected":false,"pass":false,"points":0.0},{"task":"hang_mugs","run":"ten-mug2","stage":"optimization","selected":true,"pass":false,"points":15.0},{"task":"deposit_coin","run":"ten-coin","stage":"first","selected":false,"pass":false,"points":20.0},{"task":"deposit_coin","run":"ten-coin2","stage":"optimization","selected":true,"pass":false,"points":20.0},{"task":"push_T","run":"ten-push","stage":"first","selected":false,"pass":false,"points":0.0},{"task":"push_T","run":"ten-push2","stage":"optimization","selected":false,"pass":false,"points":0.0},{"task":"push_T","run":"ten-fpush","stage":"observation","selected":true,"pass":true,"points":100.0},{"task":"swap_blocks","run":"ten-swap","stage":"first","selected":false,"pass":false,"points":0.0},{"task":"swap_blocks","run":"ten-swap2","stage":"optimization","selected":true,"pass":true,"points":100.0},{"task":"put_bottles_into_dustbin","run":"ten-bin","stage":"first","selected":false,"pass":false,"points":10.0},{"task":"insert_tubes","run":"ten-tube","stage":"first","selected":false,"pass":false,"points":0.0},{"task":"insert_tubes","run":"ten-ftube","stage":"observation","selected":true,"pass":true,"points":100.0},{"task":"put_bottles_into_dustbin","run":"ten-rebin16","stage":"retry","selected":true,"pass":false,"points":0.0}],"servo":[{"group":1,"task":"fill_egg_holder","method":"Skydive JOG","status":"timeout","live":0,"reviewed":0},{"group":1,"task":"fill_egg_holder","method":"PD","status":"timeout","live":0,"reviewed":40},{"group":1,"task":"fill_egg_holder","method":"PD + FF","status":"timeout","live":10,"reviewed":40},{"group":1,"task":"fill_egg_holder","method":"CTC","status":"timeout","live":40,"reviewed":90},{"group":1,"task":"fill_egg_holder","method":"CTC + NDO","status":"timeout","live":10,"reviewed":100},{"group":2,"task":"insert_tubes","method":"Skydive JOG","status":"timeout","live":0,"reviewed":0},{"group":2,"task":"insert_tubes","method":"PD","status":"timeout","live":0,"reviewed":2},{"group":2,"task":"insert_tubes","method":"PD + FF","status":"timeout","live":0,"reviewed":3},{"group":2,"task":"insert_tubes","method":"CTC","status":"timeout","live":0,"reviewed":3},{"group":2,"task":"insert_tubes","method":"CTC + NDO","status":"timeout","live":0,"reviewed":3},{"group":3,"task":"build_bridge","method":"Skydive JOG","status":"timeout","live":0,"reviewed":0},{"group":3,"task":"build_bridge","method":"PD","status":"timeout","live":90,"reviewed":90},{"group":3,"task":"build_bridge","method":"PD + FF","status":"success","live":100,"reviewed":100},{"group":3,"task":"build_bridge","method":"CTC","status":"success","live":100,"reviewed":100},{"group":3,"task":"build_bridge","method":"CTC + NDO","status":"success","live":100,"reviewed":100},{"group":4,"task":"insert_tubes","method":"Skydive JOG","status":"timeout","live":0,"reviewed":0},{"group":4,"task":"insert_tubes","method":"PD","status":"timeout","live":3,"reviewed":3},{"group":4,"task":"insert_tubes","method":"PD + FF","status":"timeout","live":3,"reviewed":3},{"group":4,"task":"insert_tubes","method":"CTC","status":"timeout","live":3,"reviewed":3},{"group":4,"task":"insert_tubes","method":"CTC + NDO","status":"timeout","live":3,"reviewed":3},{"group":5,"task":"fill_pen_holder","method":"Skydive JOG","status":"timeout","live":10,"reviewed":10},{"group":5,"task":"fill_pen_holder","method":"PD","status":"timeout","live":25,"reviewed":25},{"group":5,"task":"fill_pen_holder","method":"PD + FF","status":"timeout","live":40,"reviewed":40},{"group":5,"task":"fill_pen_holder","method":"CTC","status":"timeout","live":25,"reviewed":25},{"group":5,"task":"fill_pen_holder","method":"CTC + NDO","status":"timeout","live":25,"reviewed":25},{"group":6,"task":"fill_egg_holder","method":"Skydive JOG","status":"timeout","live":0,"reviewed":0},{"group":6,"task":"fill_egg_holder","method":"PD","status":"success","live":100,"reviewed":100},{"group":6,"task":"fill_egg_holder","method":"PD + FF","status":"success","live":100,"reviewed":100},{"group":6,"task":"fill_egg_holder","method":"CTC","status":"success","live":100,"reviewed":100},{"group":6,"task":"fill_egg_holder","method":"CTC + NDO","status":"success","live":100,"reviewed":100},{"group":7,"task":"insert_tubes","method":"Skydive JOG","status":"timeout","live":2,"reviewed":2},{"group":7,"task":"insert_tubes","method":"PD","status":"success","live":100,"reviewed":100},{"group":7,"task":"insert_tubes","method":"PD + FF","status":"success","live":100,"reviewed":100},{"group":7,"task":"insert_tubes","method":"CTC","status":"success","live":100,"reviewed":100},{"group":7,"task":"insert_tubes","method":"CTC + NDO","status":"success","live":100,"reviewed":100},{"group":8,"task":"build_bridge","method":"Skydive JOG","status":"timeout","live":30,"reviewed":30},{"group":8,"task":"build_bridge","method":"PD","status":"success","live":100,"reviewed":100},{"group":8,"task":"build_bridge","method":"PD + FF","status":"success","live":100,"reviewed":100},{"group":8,"task":"build_bridge","method":"CTC","status":"success","live":100,"reviewed":100},{"group":8,"task":"build_bridge","method":"CTC + NDO","status":"success","live":100,"reviewed":100},{"group":9,"task":"fill_pen_holder","method":"Skydive JOG","status":"timeout","live":10,"reviewed":10},{"group":9,"task":"fill_pen_holder","method":"PD","status":"success","live":100,"reviewed":100},{"group":9,"task":"fill_pen_holder","method":"PD + FF","status":"success","live":100,"reviewed":100},{"group":9,"task":"fill_pen_holder","method":"CTC","status":"success","live":100,"reviewed":100},{"group":9,"task":"fill_pen_holder","method":"CTC + NDO","status":"success","live":100,"reviewed":100},{"group":10,"task":"stacked_bridge","method":"Skydive JOG","status":"timeout","live":35,"reviewed":35},{"group":10,"task":"stacked_bridge","method":"PD","status":"success","live":100,"reviewed":100},{"group":10,"task":"stacked_bridge","method":"PD + FF","status":"success","live":100,"reviewed":100},{"group":10,"task":"stacked_bridge","method":"CTC","status":"success","live":100,"reviewed":100},{"group":10,"task":"stacked_bridge","method":"CTC + NDO","status":"success","live":100,"reviewed":100},{"group":11,"task":"narrow_pen_holder","method":"Skydive JOG","status":"timeout","live":0,"reviewed":0},{"group":11,"task":"narrow_pen_holder","method":"PD","status":"timeout","live":0,"reviewed":0},{"group":11,"task":"narrow_pen_holder","method":"PD + FF","status":"timeout","live":0,"reviewed":0},{"group":11,"task":"narrow_pen_holder","method":"CTC","status":"timeout","live":0,"reviewed":0},{"group":11,"task":"narrow_pen_holder","method":"CTC + NDO","status":"timeout","live":10,"reviewed":80}],"projects":[{"name":"RoboParty RUA","kind":"trials","platform":"ARX X5 · RoboDojo","control":"JSON / buttons","clock":"continuous","repo":"Roboparty/skydive-RUA","revision":"41c1767e90a4059b5ad1c386e19810013ac6fb9d","file":"docs/robodojo/README.md","checked":"2026-12-17","en":"The clock runs through inference. Each control mode has one attempt per layout. The button trials ran earlier and other conditions may have differed.","zh":"推理期间仿真继续。两种控制方式在每个布局各试一次，按钮组测试更早，其他条件也可能不同。"},{"name":"Skydive Robot Harness","kind":"trials","platform":"ARX X5 · RoboDojo","control":"commands","clock":"paused","repo":"by-luckk/skydive-robot-harness","revision":"078a2cd803f46bbc3ee52c72218f92b513564f4e","file":"README.md#protocol","checked":"2026-12-17","en":"One typed command can span many steps. The ten-task suite keeps the latest complete retest per task. The gallery prioritizes a pass.","zh":"一条指令可以跨多个仿真步。十题套件保留每题最近一次完整复测，展示页优先选成功回放。"},{"name":"SuperServo","kind":"trials","platform":"X5 · MuJoCo","control":"jog / waypoints","clock":"variable","repo":"JIAjindou/SuperServo","revision":"564aa7c7802b5e778447dbff1387c023d0076db6","file":"x5/README.md","checked":"2026-12-17","en":"Look up the live outcome before the reviewed score. The 20-trial schedule draws from the 55 archived records. Depth access and speed vary.","zh":"先看现场结果，再看复核分。20 次测试清单取自 55 条归档记录。深度信息的使用和速度设置有差异。"},{"name":"Skydive Linux UR5e","kind":"report","platform":"UR5e · MuJoCo","control":"keys","clock":"continuous","repo":"Zeric-W/skydive-linux-ur5e","revision":"7f775df1132dfbd4e30391fd0334d956034537ef","file":"README.md","checked":"2026-12-17","en":"A Freefall session lifted the part but its corner landed 0.621 mm outside the box. The two successful corrections are offline reconstructions.","zh":"一次通过 Freefall 接入的测试成功抬起工件，但边角超出目标框 0.621 毫米。两次成功修正均为离线重建。","timing":"ur5lab/__main__.py#L80-L93"},{"name":"SkyRUA","kind":"report","platform":"ARX X5 · RoboDojo","control":"Python","clock":"paused","repo":"HexaFuture/SkyRUA","revision":"4e645c2995daa5862994604f36272e7dbb63813b","file":"README.md#L7-L36","checked":"2026-12-17","en":"The first video shows Skydive solving the cup and digit tasks side by side. The second uses a different agent. Physics waits between code submissions.","zh":"首段视频中 Skydive 并行完成杯子和数字两题，第二段换了智能体。两次提交代码之间仿真暂停。"},{"name":"Embodive","kind":"report","platform":"AgiBot G1 · Isaac Sim","control":"grouping","clock":"replay","repo":"AnAQwQ/Embodive","revision":"b45a647cb11dbb43279af86cb9ede386b54b34a5","file":"README.md#L34-L71","checked":"2026-12-17","en":"Skydive assigns blocks to bins from one image. Local code plans every motion. Four timing runs reuse saved decisions.","zh":"Skydive 看一张图决定积木分组，本地代码规划全部动作。四次计时复用已保存的决策。"},{"name":"Armature","kind":"report","platform":"Panda · simulation","control":"plan","clock":"execution","repo":"arpitg1304/armature","revision":"dada9723fd9324edb4f8f67e108b1ed7d0d69de7","file":"README.md#L14-L22","checked":"2026-12-17","en":"Skydive submitted one plan to sort two cubes. The execution timer excludes planning and typing. The clip is sped up.","zh":"Skydive 一次提交两块积木的分拣计划。执行计时不含规划和输入，视频经过加速。"},{"name":"Skydive-Humanoid","kind":"report","platform":"Unitree G1 · MuJoCo","control":"RGB-D GUI","clock":"paused","repo":"ShengqianChen/Skydive-Humanoid","revision":"2302ee6cd4be5845a217a14dab52defc28f477fa","file":"README.md","checked":"2026-12-17","en":"The can demo shows a head camera and depth view. Each click advances motion. The 50 Hz figure describes body tracking.","zh":"搬罐演示有头部相机和深度视图。每次点击推进动作。50 Hz 指全身跟踪频率。","timing":"server.py#L62-L73"},{"name":"GraspDock","kind":"report","platform":"Unitree G1 · MuJoCo","control":"GUI","clock":"unknown","repo":"jinjjm/graspdock","revision":"f264629315c8eb7d4c5140773959ef3445143990","file":"README.md#L13-L27","checked":"2026-12-17","en":"The author reports a Dex1-1 grasp. Preset sequences replay solved joint trajectories. Keep those apart from manual-mode agent runs.","zh":"作者报告了 Dex1-1 夹爪抓取成功。预设演示回放预先求解的关节轨迹，应与智能体操作手动模式的记录分开看。"},{"name":"Skydive in Robotics","kind":"report","platform":"Panda · MuJoCo","control":"drag / buttons","clock":"continuous","repo":"619lyz/skydive-in-robotics","revision":"5ec0550ab2501aa4d5fa900faa622c9620ab0cc5","file":"README.md#L7-L34","checked":"2026-12-17","en":"Try a ring or bowl in a browser. The two single-arm recordings play at 3×. Separate practice from scored evaluation.","zh":"可在浏览器里试套环和放碗。两段单臂录屏均为三倍速，练习与正式评测要分开记录。","timing":"web/src/simulation.js#L293-L306"},{"name":"skydive2robot","kind":"report","platform":"ARX X5 · RoboDojo","control":"click / hold","clock":"unknown","repo":"Hooraydaydayup/skydive2robot","revision":"1cf31d38a41c3aefdbe59c01a988fdbcec0d67f9","file":"README.md","checked":"2026-12-17","en":"The authors show the arm descending during a hold. The recorded pickup remains incomplete. The mock interface tests input handling.","zh":"作者展示了长按时机械臂下降的过程，演示未完成抓取。模拟控制台只用于检查输入处理。"},{"name":"PyRUA-Skydive","kind":"interface","platform":"LIBERO · RoboDojo","control":"pixels / text / keys","clock":"unknown","repo":"DAGroup-PKU/PyRUA-Lean","revision":"80838c818d8cadf0ca5f4cd409378ab053e77a33","file":"docs/skydive/RECIPE.md","checked":"2026-12-17","en":"Use the Skydive branch. The 15 Hz figure describes incoming video. Check environment_success after a live episode. Loopback only tests the connection path.","zh":"使用 Skydive 分支。15 Hz 是视频输入频率，在线运行后查看 environment_success。回环测试只检查接入流程。"},{"name":"BiGym 2.0 Teleop","kind":"interface","platform":"Unitree G1 · kitchen","control":"buttons","clock":"continuous","repo":"swirl-uk/BiGym2","revision":"b46d0903c64c1aca48ff61cc5d8876e285144b38","file":"README.md#L41-L71","checked":"2026-12-17","en":"A script drives the mouse in the 3× preview. Use the drawer task to test walking and reaching under the teleop settings.","zh":"三倍速预览由脚本移动鼠标。关抽屉任务可测试遥操作设置下的行走和伸手。","timing":"docs/teleop.md#L93-L103"},{"name":"Humanoid-Use-Agent","kind":"interface","platform":"Unitree G1 · kitchen","control":"jog / values","clock":"paused","repo":"QiuQiuCave/Humanoid-Use-Agent","revision":"ff7662e5f048b19fafdbb24a3b522caa84388f1a","file":"docs/skydive.md","checked":"2026-12-17","en":"The operator label is a declaration. The documented acceptance test used browser automation. Look for a separate session record.","zh":"操作者字段是手动声明。作者用浏览器自动化做了验收，确认智能体实测需要另查会话记录。"},{"name":"robo-panda","kind":"interface","platform":"Dual Panda · MuJoCo","control":"drag / jog","clock":"unknown","repo":"vegetabledogzy/robo-panda","revision":"6952f4c2d143b322d68b7aeb85e13663f18c0066","file":"docs/README.md","checked":"2026-12-17","en":"The blind suite fixes the two arms and includes 48 tasks. The published practice recordings use a separate protocol.","zh":"盲测固定使用两台 Panda，共 48 题。公开的练习录像采用另一套协议。"},{"name":"SkyDive × DexJoCo","kind":"interface","platform":"Allegro · DexJoCo","control":"keys","clock":"unknown","repo":"Liang-ZX/SkyDive-RUA-DexJoCo","revision":"90fdd5dcdc00e394a3f0e95d71402a12739349ee","file":"README.md","checked":"2026-12-17","en":"Four-finger control includes a physical undo action. Save the trace and disclose undo use. The scripted lift covers part of a task.","zh":"四指控制台支持撤销物理动作。保存轨迹并说明是否撤销过。脚本抬升只覆盖任务的一部分。"},{"name":"Skydive GUI","kind":"interface","platform":"Panda · MuJoCo","control":"touch / GUI","clock":"continuous","repo":"gulucaptain/skydive-GUI","revision":"5fe8a495d20258a462dc6dce63c3575e86280185","file":"README.md","checked":"2026-12-17","en":"Two fingertip maps supplement the camera views. Record whether they show simulated contacts, external images or no touch data.","zh":"两张指尖热图补充相机画面。要注明触觉来自仿真接触、外部图像，还是已关闭。","timing":"web/src/simulation.js#L297-L310"},{"name":"Embodied RUA","kind":"interface","platform":"MuJoCo · LIBERO · DexJoCo","control":"GUI","clock":"unknown","repo":"FBddcz/Embodied-RUA-Skydive","revision":"ba043a36bbddef157c205bffe87d62a10837cbc6","file":"README.md","checked":"2026-12-17","en":"A single browser console spans arm and hand tasks. Identify which environment supplied the task and the success check.","zh":"同一浏览器控制台支持机械臂和灵巧手。记录任务时标明环境和成功判定的来源。"},{"name":"Skydive Robot Use","kind":"interface","platform":"Panda · MuJoCo","control":"keys / buttons","clock":"paused","repo":"MuQY1818/Skydive-Robot-Use","revision":"1157e227cc8fb813d83f44d11e5765dcbf3654c7","file":"README.md#L88-L109","checked":"2026-12-17","en":"The desktop panel ignores input during motion. Its JSONL files contain evaluation details hidden from the agent. Built-in tests replay fixed inputs.","zh":"动作期间输入会被忽略。JSONL 含智能体看不到的评测信息，内置测试使用固定输入。"},{"name":"Taku Live","kind":"interface","platform":"Taku · MuJoCo","control":"skills","clock":"continuous","repo":"ryanrahman27/taku-live","revision":"73288f5cd1bf2ac64d0038a09751161989b52145","file":"docs/skydive.md","checked":"2026-12-17","en":"The desktop agent chooses the order of local skills. The bundled benchmarks measure scripted execution.","zh":"桌面智能体选择本地技能的执行顺序。附带的基准数据来自脚本执行。"},{"name":"AeroDive","kind":"interface","platform":"UAV · TravelUAV","control":"video / commands","clock":"unknown","repo":"Admire-ljb/AeroDive","revision":"3a146f4172f051ea25354e8008ee7bf154f183de","file":"README.md","checked":"2026-12-17","en":"The 3,005 episodes describe the evaluation set. This release supplies a bridge and evaluation design without flight results.","zh":"3,005 是评测集的回合数。该版本提供了接入代码和评测设计，尚未给出飞行成绩。"},{"name":"skydive2arm","kind":"interface","platform":"RM65 · mock","control":"buttons","clock":"unknown","repo":"yijianyi/skydive2arm","revision":"8bc9e43953c7ab69bc053e7273816c845a130455","file":"README.md","checked":"2026-12-17","en":"The offline page demonstrates 17 scripted steps with simplified geometry. The author explicitly reports no Skydive or hardware test.","zh":"离线页面用简化几何演示 17 步脚本。作者明确说明尚未经 Skydive 或真机测试。"},{"name":"RoboTenon","kind":"hardware","platform":"Galbot G1","control":"hold","clock":"hardware","repo":"Intelligent-Interaction/RoboTenon","revision":"53d023b75402a572e03cd712a700f0c8ed0ca5ff","file":"extensions/robots/skydive_anything/galbot_g1/README.md","checked":"2026-12-17","en":"The authors describe physical motion checks. The fake driver covers the interface and kinematics. Galbot G1 and Unitree G1 are different platforms.","zh":"作者记录了真机动作检查。模拟驱动覆盖接口和运动学。银河通用 Galbot G1 与宇树 Unitree G1 是两个平台。"},{"name":"skylive-so-arm101","kind":"hardware","platform":"SO-ARM101","control":"jog / joints","clock":"hardware","repo":"monicaffy108-alt/skylive-so-arm101","revision":"61a47dd127acd8cbc0c1a9a4fdf6430698e98283","file":"README.md","checked":"2026-12-17","en":"A macOS panel offers a USB serial backend and a 2D mock. Check the backend before treating a recording as a hardware trial.","zh":"macOS 面板支持 USB 串口和二维模拟。判断是否为真机记录前应核对所用后端。"},{"name":"UR3 Console","kind":"hardware","platform":"UR3 · Robotiq","control":"jog / step","clock":"hardware","repo":"Go-Youngster/-skydive-ur3","revision":"3cc9d12b29de32a3462c6a11f5d34e600a1e1268","file":"README.md","checked":"2026-12-17","en":"The console records camera frames, robot state and user events. The operator chooses the final label. A test pattern is available.","zh":"控制台记录相机、机器人状态和操作事件，由操作者选择最终标签。可使用测试图案。"},{"name":"RoboDojo","kind":"context","platform":"Simulation + hardware","control":"evaluator","clock":"variable","repo":"RoboDojo-Benchmark/RoboDojo","revision":"d419d611ff7c5541be986c43e63420fa70e792c8","file":"README.md","checked":"2026-12-17","en":"Start with the task definition and evaluator version. The benchmark separates simulation tasks from physical testing.","zh":"先看任务定义和评测器版本。基准分别列出仿真与真机任务。"},{"name":"RUABench","kind":"context","platform":"Isaac Sim","control":"evaluator","clock":"variable","repo":"RLinf/RUABench","revision":"4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc","file":"README.md","checked":"2026-12-17","en":"Compare the paused protocol with 0.125×, 0.25× and 1× clocks. A shared task name alone does not fix the timing conditions.","zh":"可对照暂停、0.125 倍速、0.25 倍速与实时协议。同名任务的时钟条件也可能不同。"},{"name":"Robodive","kind":"context","platform":"LIBERO · RoboTwin · RoboDojo","control":"streaming","clock":"unknown","repo":"OpenDCAI/Robodive","revision":"86b6f09d9f0fffb895a50785054b2e6a49805a0c","file":"README.md","checked":"2026-12-17","en":"Check the model columns. The published table evaluates GPT-6.2 Astra and DeepSeek-V4.1-Flash.","zh":"先看模型列。公开表格评测的是 GPT-6.2 Astra 和 DeepSeek-V4.1-Flash。"},{"name":"StreamRUA","kind":"context","platform":"LIBERO-Pro · RoboDojo","control":"streaming","clock":"variable","repo":"synsis/StreamRUA","revision":"449cc3846a3046a8a8fb07722f4a8d8e5a4aecef","file":"README.md","checked":"2026-12-17","en":"The dashboard aligns incoming commands with arm motion. The featured live recordings use DeepSeek-V4.1-Flash-1214.","zh":"看板把流式指令与机械臂运动对齐。展示的在线录屏使用 DeepSeek-V4.1-Flash-1214。"},{"name":"NanoSkydive","kind":"context","platform":"MuJoCo","control":"screen","clock":"unknown","repo":"TianyuCodings/NanoSkydive","revision":"2b945f06a3acd4b567d4beb5f7590cbd526807ac","file":"README.md","checked":"2026-12-17","en":"An independent implementation that can drive a block-sorting environment with a configurable vision model.","zh":"独立实现的看屏操作循环，可选择视觉模型驱动积木分拣环境。"},{"name":"RoboSky","kind":"context","platform":"X-Trainer · Isaac Lab","control":"keys / macros","clock":"unknown","repo":"phy17/RoboSky","revision":"feb34c6327f550d9dd392b033c4ddeab29eedc60","file":"README.md","checked":"2026-12-17","en":"The two-arm clips use GPT-6.1 Terra. The tower run uses one stack command per reply.","zh":"双臂演示由 GPT-6.1 Terra 决策。叠塔演示中每次回复使用一条 stack 指令。"}]};
+const $ = s => document.querySelector(s);
+const tabs = ["lifts","harness","servo"];
+let zh = new URLSearchParams(location.search).get("lang")==="zh", active = "lifts";
+let mode = "JSON", cutoff = 100, choice = "selected", field = "reviewed";
+const t = (en,cn) => zh ? cn : en;
+const safe = value => String(value).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const names = {
+  scissors:["Scissors","剪刀"],shovel:["Shovel","铲子"],"conch shell":["Conch shell","海螺"],
+  "toy car":["Toy car","玩具车"],"race car":["Race car","赛车"],"alarm clock":["Alarm clock","闹钟"],
+  general_pickup:["Pick up","抓取"],stack_blocks:["Stack blocks","叠积木"],press_by_number:["Press by number","按数按键"],
+  stack_bowls:["Stack bowls","叠碗"],hang_mugs:["Hang mugs","挂杯子"],deposit_coin:["Deposit coin","投硬币"],
+  push_T:["Push T","推 T 形块"],swap_blocks:["Swap blocks","交换积木"],insert_tubes:["Insert tubes","插试管"],
+  put_bottles_into_dustbin:["Bin bottles","把瓶子丢进桶"],fill_egg_holder:["Egg holder","装鸡蛋"],
+  build_bridge:["Bridge","搭桥"],fill_pen_holder:["Pen holder","装笔"],stacked_bridge:["Stacked bridge","叠块搭桥"],
+  narrow_pen_holder:["Narrow holder","装笔（窄）"]
+};
+const nameOf = id => Object.hasOwn(names,id) ? t(...names[id]) : safe(id);
+function count(n,total,caption){
+  $(".stat").innerHTML = '<div class="count">'+n+'<span> / '+total+'</span></div><p class="summary">'+caption+'</p>';
+}
+function options(label,key,selected,items,stack=false){
+  const buttons=items.map(([value,text])=>
+    '<button data-key="'+key+'" data-value="'+value+'" aria-pressed="'+(value===selected)+'">'+text+'</button>');
+  return '<div class="control"><div class="label">'+label+'</div><div role="group" aria-label="'+label+
+    '" class="choices'+(stack?' stack':'')+'">'+buttons.join("")+'</div></div>';
+}
+function chart(body,legend,note,limit){
+  $(".chart").innerHTML=body+'<div class="keys">'+legend+'</div><p class="note">'+note+'</p>';
+  $(".caption").innerHTML='<p>'+limit+'</p>';
+}
+function lifts(){
+  const rows = data.lifts.filter(r=>r.mode===mode);
+  const n = rows.filter(r=>r.mm>=cutoff).length, official = rows.filter(r=>r.pass).length;
+  count(n,rows.length,t("at or above the chosen height","最终抬升达到所选高度"));
+  $("#height").textContent = cutoff.toFixed(1)+" mm";
+  $("#cutoff").value = cutoff;
+  const start=mode==="JSON"?85:-35, end=105;
+  const pct=x=>100*(x-start)/(end-start)+"%";
+  const ticks = Array.from({length:5},(_,i)=>'<span>'+(start+i*(end-start)/4)+'</span>').join("");
+  const lines=rows.map(r=>{
+    const ok=r.mm>=cutoff, cls=ok?"":" miss";
+    return '<div class="lift"><span>'+nameOf(r.object)+'</span><div class="track" aria-hidden="true"><i class="dot'+cls+
+      '" style="--pos:'+pct(r.mm)+'"></i></div><div class="reading'+cls+'">'+(ok?"✓ ":"× ")+r.mm.toFixed(3)+'</div></div>';
+  });
+  chart('<div class="row"><span class="label">'+t("Final lift · mm","最终抬升 · mm")+'</span><span class="tag">'+
+    t("Published","原始通过数")+' '+official+'/'+rows.length+' · 100 mm</span></div><div class="plot" style="--x:'+pct(cutoff)+
+    '"><div class="lift"><div></div><div class="ticks axis">'+ticks+'</div><div></div></div>'+lines.join("")+'</div>',
+    '<span><i></i>'+t("Meets cutoff","达到阈值")+'</span><span><i class="miss"></i>'+t("Below","未达到")+
+    '</span><span><i class="marker"></i>'+t("Chosen cutoff","所选阈值")+'</span>',
+    mode==="JSON" ? t("The scissors ended at <strong>99.831 mm</strong>, just 0.169 mm below the original target. Lowering the cutoff from 100 to 99.8 mm adds one pass.",
+      "剪刀最终抬升 <strong>99.831 mm</strong>，距离原标准只差 0.169 mm。将阈值从 100 mm 降到 99.8 mm，便多一条达标记录。") :
+      t("The alarm clock ended <strong>28.25 mm below</strong> its start. The axis expands to include negative displacement.",
+        "闹钟最终比初始位置<strong>低 28.25 mm</strong>。横轴已扩展，以显示负位移。"),
+    t("Each interface ran once per layout in Isaac Sim. Physics continued during inference. The slider reclassifies recorded final displacements only. The original evaluator used 100 mm. Prompts, timing and error handling may have differed between interfaces.",
+      "每个界面在 Isaac Sim 的每种布局上各跑一次，推理期间仿真继续。滑块只按最终位移重新计数，原始评测采用 100 mm。两种界面的提示词、时序和错误处理可能有差异。"));
+}
+function harness(){
+  const sets = {
+    first:[t("First attempts","首次尝试"),r=>r.stage==="first"],
+    selected:[t("Latest retests","末次复测"),r=>r.selected],
+    retests:[t("All retests","全部复测"),r=>r.stage!=="first"],
+    all:[t("All attempts","所有尝试"),()=>true]
+  };
+  function stats(test){
+    const rows=data.harness.filter(test);
+    return [rows.filter(r=>r.pass).length,rows.length];
+  }
+  const selected=sets[choice][1];
+  count(...stats(selected), t("passes in selection","所选记录中的通过次数"));
+  $(".controls").innerHTML=options(t("Include","选择记录"),"choice",choice,
+    Object.entries(sets).map(([id,[name,test]])=>[id,name+'<span>'+stats(test).join("/")+'</span>']),true);
+  function cell(r){
+    const cls=!selected(r)?"dim":r.pass?"good":"changed";
+    const hint=safe(r.run+" · "+r.stage);
+    return '<span class="points '+cls+'" title="'+hint+'">'+(r.pass?"✓ ":"× ")+r.points+'</span>';
+  }
+  const lines=data.harness.filter(r=>r.stage==="first").map(r=>{
+    const retests=data.harness.filter(x=>x.task===r.task && x.stage!=="first");
+    return '<tr><th scope="row">'+nameOf(r.task)+'</th><td><div class="attempts">'+cell(r)+
+      '</div></td><td><div class="attempts">'+retests.map(cell).join("")+'</div></td></tr>';
+  });
+  chart('<table aria-labelledby="question"><thead><tr><th>'+t("Task","任务")+'</th><th>'+t("First · pts","初试 · 分")+
+    '</th><th>'+t("Retests in order · pts","依次复测 · 分")+'</th></tr></thead><tbody>'+lines.join("")+'</tbody></table>',
+    '<span><b class="good">✓</b>'+t("Passed","通过")+'</span><span><b class="changed">×</b>'+t("Failed","失败")+
+    '</span><span><b class="points dim">–</b>'+t("Excluded","未计入")+'</span>',
+    t("Only <strong>Push T</strong> had two completed retests. Taking the last one per task drops an earlier failure from the denominator. Partial points still count as a failure.",
+      "只有<strong>推 T 形块</strong>有两次完整复测。每题只取末次时，分母会少一次失败。只拿到部分分数仍算失败。"),
+    t("Seed 0, layout 0. Physics paused between commands. The archive excludes interrupted runs. Prompts and tools evolved, and some tasks shared session context. The results cannot isolate a practice effect.",
+      "固定种子 0 和布局 0。指令间仿真暂停，记录排除了中断的尝试。提示词和工具有调整，部分任务共享会话上下文，无法单独判断练习的效果。"));
+}
+function servo(){
+  const rows=data.servo;
+  const changed=rows.filter(r=>r.live!==r.reviewed).length;
+  const wins=rows.filter(r=>r.status==="success").length;
+  const methods=[...new Set(rows.map(r=>r.method))];
+  const groups=[...new Set(rows.map(r=>r.group))];
+  const fields=[["live",t("Live score","运行时得分")],["reviewed",t("Reviewed score","复核后得分")],["delta",t("Point change","分数变化")]];
+  count(changed,rows.length,t("scores changed on review","复核后分数有变化的记录"));
+  $(".controls").innerHTML=options(t("Display","显示"),"field",field,fields,true);
+  const head=methods.map(m=>'<th scope="col">'+safe(m.replace("Skydive ",""))+'</th>').join("");
+  const lines=groups.map(group=>{
+    const batch=rows.filter(r=>r.group===group);
+    const cells=methods.map(m=>{
+      const r=batch.find(row=>row.method===m);
+      const success=r.status==="success";
+      const diff=r.reviewed-r.live;
+      const cls=diff?"changed":success?"good":"";
+      const value=field==="delta"?(diff>0?"+":"")+diff:r[field];
+      const hint=t(success?"Live success":"Timeout",success?"运行成功":"超时")+" · "+r.live+" → "+r.reviewed;
+      return '<td class="'+cls+'" title="'+hint+'" aria-label="'+hint+'">'+(success?"✓":"")+value+'</td>';
+    });
+    return '<tr><th scope="row"><span class="index">'+String(group).padStart(2,"0")+'</span>'+
+      nameOf(batch[0].task)+'</th>'+cells.join("")+'</tr>';
+  });
+  chart('<table class="scores" aria-labelledby="question"><thead><tr><th>'+t("Group · task","组别 · 任务")+'</th>'+head+
+    '</tr></thead><tbody>'+lines.join("")+'</tbody></table>',
+    '<span><b class="good">✓</b>'+wins+t(" live successes"," 次运行成功")+'</span><span>'+
+    (rows.length-wins)+t(" timeouts"," 次超时")+'</span><span><b class="changed">Δ</b>'+t("Score revised","分数有调整")+'</span>',
+    t("In <strong>group 01</strong>, CTC + NDO timed out with 10 points. Review raised its score to 100. The live timeout remains on record.",
+      "<strong>第 01 组</strong>的 CTC + NDO 超时，运行时只得 10 分。复核后改为 100 分，原始结果仍记为超时。"),
+    t("These 55 archived trials include earlier pilots and the final 20. Keep both views of each trial together. Changes in depth access, speed and control logic limit comparisons. The index records the authors’ judgments. Reassessing contacts requires full simulator states.",
+      "55 条记录包含早期试验和最终 20 次评测，每次运行只计一次。深度信息、速度和控制逻辑有变化，限制了方法间比较。这里使用作者提供的判定，重新判定接触情况还需要完整仿真状态。"));
+}
+const kinds = {
+  trials:["Trial records","试验记录"],report:["Run report","运行报告"],
+  interface:["Interface","控制界面"],hardware:["Hardware tools","真机工具"],
+  context:["Related work","相关工作"]
+};
+const clocks = {
+  continuous:["Continuous","持续运行"],paused:["Paused","间歇暂停"],
+  variable:["Variable","多种设置"],execution:["Execution only","仅执行计时"],
+  replay:["Replay","回放"],hardware:["Hardware","真机"],unknown:["Unknown","未确认"]
+};
+const labelFor = (labels,key) => Object.hasOwn(labels,key) ? t(...labels[key]) : key;
+function projectLink(project){
+  const url = new URL("https://github.com/");
+  const [path,anchor] = project.file.split("#");
+  url.pathname = "/"+project.repo+"/blob/"+project.revision+"/"+path;
+  url.hash = anchor || "";
+  return url.href;
+}
+function listProjects(){
+  const queries = $("#search").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const kind = $("#kind").value, clock = $("#clock").value;
+  const projects = data.projects.filter(p=>{
+    if((kind && kind!==p.kind) || (clock && clock!==p.clock)) return false;
+    const text=[p.name,p.platform,p.repo,p.control,p.en,p.zh,p.kind,p.clock,kinds[p.kind],clocks[p.clock]].join(" ").toLowerCase();
+    return queries.every(query=>text.includes(query));
+  });
+  $("#matches").textContent=projects.length+" / "+data.projects.length;
+  const results=$("#results");
+  results.replaceChildren();
+  if(!projects.length){
+    const empty=document.createElement("p");
+    empty.className="empty";
+    empty.textContent=t("No matches. Try a shorter search or clear the filters.","没有找到项目。请缩短关键词或重置筛选。");
+    results.append(empty);
+  }
+  for(const p of projects){
+    const article=document.createElement("article");
+    const info=document.createElement("div");
+    const heading=document.createElement("h3");
+    const link=document.createElement("a");
+    link.href=projectLink(p);
+    link.title=p.repo+" · "+p.revision.slice(0,8);
+    link.textContent=p.name;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    heading.append(link);
+    const platform=document.createElement("p");
+    platform.textContent=p.platform;
+    info.append(heading,platform);
+    const details=document.createElement("div");
+    const kindTag=document.createElement("span");
+    kindTag.className="label";
+    kindTag.textContent=labelFor(kinds,p.kind);
+    details.append(kindTag,p.control+" · "+labelFor(clocks,p.clock));
+    const note=document.createElement("p");
+    note.textContent=t(p.en,p.zh);
+    article.append(info,details,note);
+    results.append(article);
+  }
+}
+function directory(){
+  $(".jump").textContent=t("Projects ↓","项目 ↓");
+  $("#directory-title").textContent=t("Project directory","项目目录");
+  $("#directory-language").textContent=t("中文","English");
+  $("#directory-language").lang=t("zh","en");
+  $("#search-label").textContent=t("Search projects","搜索项目");
+  $("#search").placeholder=t("Robot, project or task","机器人、项目、控制方式或任务");
+  $("#kind-label").textContent=t("Evidence","资料类型");
+  $("#clock-label").textContent=t("Timing","时钟设置");
+  $("#clear").textContent=t("Reset","重置");
+  for(const [field,labels] of [["kind",kinds],["clock",clocks]]){
+    const select=$("#"+field);
+    const current=select.value;
+    select.replaceChildren(new Option(t("All","全部"),""));
+    for(const [key,name] of Object.entries(labels)){
+      if(data.projects.some(p=>p[field]===key)) select.add(new Option(t(...name),key));
+    }
+    select.value=current;
+  }
+  listProjects();
+}
+$("#search").oninput=listProjects;
+$("#kind").onchange=$("#clock").onchange=listProjects;
+function render(){
+  if(location.hash!=="#projects") active=tabs.includes(location.hash.slice(1))?location.hash.slice(1):"lifts";
+  document.documentElement.lang=zh?"zh-CN":"en";
+  document.title="Skydive4Robotics · "+t("Evidence lab","数据实验室");
+  $("#language").textContent=t("中文","English");
+  $("#language").lang=t("zh","en");
+  $("#title").innerHTML=t("What counts as a <em>pass?</em>","怎样才算<em>通过？</em>");
+  $("#intro").textContent=t("Explore three simulation archives. Change the cutoff, choose the attempts or inspect a score revision.",
+    "从三组仿真记录中，观察抬升阈值、尝试次数与评分复核如何影响结论。");
+  const sections={
+    lifts:[t("Lift cutoff","抬升阈值"),"RoboParty · RoboDojo · general_pickup",t("How high is high enough?","抬多高才算达标？")],
+    harness:[t("Retests","复测选择"),"by-luckk · Skydive × RoboDojo",t("Which attempts count?","哪些尝试计入统计？")],
+    servo:[t("Score review","评分复核"),"SuperServo · X5",t("Can a timeout earn 100 points?","超时也能得 100 分吗？")]
+  };
+  $("#nav").setAttribute("aria-label",t("Archives","数据集"));
+  $("#nav").innerHTML=tabs.map((id,i)=>'<button data-tab="'+id+'" aria-pressed="'+(active===id)+
+    '"><span class="index">0'+(i+1)+'</span>'+sections[id][0]+'</button>').join("");
+  $("#project").textContent=sections[active][1];
+  $("#question").textContent=sections[active][2];
+  $("#source").textContent=t("Source CSV ↗","原始 CSV ↗");
+  $("#source").href=data.sources[active];
+  $("#suite").hidden=active!=="harness" || !data.sources.suite;
+  if(!$("#suite").hidden){
+    $("#suite").href=data.sources.suite;
+    $("#suite").textContent=t("Selected run IDs ↗","入选运行编号 ↗");
+  }
+  if(active==="harness") harness();
+  if(active==="servo") servo();
+  if(active==="lifts"){
+    $(".controls").innerHTML=options(t("Skydive controls","Skydive 控制方式"),"mode",mode,[["JSON","JSON"],["buttons",t("Buttons","按钮")]])+
+      '<div class="control"><div class="row"><label class="label" for="cutoff">'+t("Cutoff","抬升阈值")+
+      '</label><output for="cutoff" id="height"></output></div><input type="range" id="cutoff" min="85" max="105" step="0.1">'+
+      '<div class="row axis"><span>85 mm</span><span>105 mm</span></div><div class="row under"><button class="link" data-mm="99.8">'+
+      t("Try 99.8","试试 99.8")+'</button><button class="link" data-mm="100">'+t("Reset to 100","重置为 100")+'</button></div></div>';
+    $("#cutoff").oninput=e=>{cutoff=Number(e.target.value);lifts()};
+    lifts();
+  }
+  directory();
+  $("footer").textContent=t("Skydive4Robotics · Project links open the source revision checked for each entry.",
+    "Skydive4Robotics · 点击项目名称，查看对应条目核对时的源码版本。");
+}
+document.addEventListener("click",e=>{
+  const button=e.target.closest("button");
+  if(!button) return;
+  const {tab,key,value,mm}=button.dataset;
+  if(button.id==="language" || button.id==="directory-language"){zh=!zh;render();return}
+  if(button.id==="clear"){
+    $("#search").value=$("#kind").value=$("#clock").value="";
+    listProjects();
+    $("#search").focus({preventScroll:true});
+    return;
+  }
+  if(tab){if(tab!==active) location.hash=tab;return}
+  if(mm){cutoff=Number(mm);lifts();return}
+  if(key==="mode")mode=value;
+  if(key==="choice")choice=value;
+  if(key==="field")field=value;
+  render();
+  $('[data-value="'+value+'"]').focus({preventScroll:true});
+});
+window.onhashchange=()=>{
+  if(location.hash==="#projects")return;
+  const focus=$("#nav").contains(document.activeElement);
+  render();
+  if(focus)$('[data-tab="'+active+'"]').focus({preventScroll:true});
+};
+render();
+</script>
+</body>
+</html>

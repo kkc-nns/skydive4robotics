@@ -1,0 +1,35 @@
+name: Project or experiment · 项目或实验
+description: Suggest a project, share a run or correct a result. 欢迎失败案例与更正。
+title: "[Record] "
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Primary source · 原始链接
+      description: Link to the relevant file, commit, recording or log. 请勿提交密钥或私有信息。
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence · 材料类型
+      options:
+        - Live Skydive session · Skydive 实测
+        - Replay or script · 回放或脚本
+        - Interface · 控制台
+        - Other agent or benchmark · 其他智能体或基准
+        - Correction or unknown · 更正或待确认
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup and task · 实验设置与任务
+      description: Robot, simulation or hardware, action space, cameras, timing and task. 请说明推理时是否暂停。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Results and limits · 结果与局限
+      description: Include the scoring rule, attempts, timeouts, retries and interventions. 未知请注明。
